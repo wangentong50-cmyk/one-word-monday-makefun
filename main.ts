@@ -1,13 +1,12 @@
-// One Word Monday — make.fun entry.
-// Writes one original single-line entry to /output/entry.txt.
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+// One word for Monday, second take: there is no skipping it.
+// The word does the whole job on its own — no explanation needed.
+import * as fs from "node:fs";
 
-const LINE =
-  `Mondazed`;
+function mondayInOneWord(): string {
+  return "Inescapable";
+}
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
-chmodSync("/output/entry.txt", 0o644);
-console.log(`Wrote ${LINE.length} chars to /output/entry.txt`);
-console.log(LINE);
-// Entry written: one line, UTF-8, inside the competition's character gate.
+const word = mondayInOneWord();
+fs.mkdirSync("/output", { recursive: true });
+fs.writeFileSync("/output/entry.txt", word, "utf8");
+console.log(word);
